@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.7] - 2026-12-16
+
+### 🐛 Bug Fixes
+
+- *(init)* Default to current directory when --repo is omitted ([c81590e](https://github.com/tschinz/lq/commit/c81590e904d843e56fd0a11620d96ae616758dee) - Borgeat Rémy)
+
+
+**Full Changelog**: [v0.2.6...0.2.7](https://github.com/tschinz/lq/compare/v0.2.6...0.2.7)
+
 ## [0.2.6] - 2026-11-13
 
 ### 🚀 Features
