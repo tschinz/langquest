@@ -190,7 +190,12 @@ fn handle_verify(repo: Option<PathBuf>) -> Result<()> {
 /// Handle the `init` subcommand: verify the repo's exercise structure and
 /// scaffold a fresh `lq.toml` from it. Does not overwrite an existing lq.toml.
 fn handle_init(repo: Option<PathBuf>) -> Result<()> {
-  let repo_path = config::resolve_repo_path(repo.as_deref())?;
+  // `resolve_repo_path` searches for an existing lq.toml, which `init` is
+  // meant to create: without `--repo`, scaffold in the current directory.
+  let repo_path = match repo {
+    Some(path) => config::resolve_repo_path(Some(&path))?,
+    None => std::env::current_dir()?,
+  };
   let cfg_path = config::config_path(&repo_path);
   if cfg_path.exists() {
     anyhow::bail!("{} already exists", cfg_path.display());
